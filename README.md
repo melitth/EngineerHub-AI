@@ -59,7 +59,9 @@ The project applies concepts from:
 - Industrial asset management
 - Manufacturing systems
 - Equipment monitoring
+## 🌐 Live Demo
 
+https://engineer-hub-ai.vercel.app/
 ## 📸 Screenshots
 
 (Add screenshots here)
