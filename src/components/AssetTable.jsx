@@ -1,4 +1,13 @@
+import { useState } from "react";
+
+
 function AssetTable({setSelectedAsset}){
+
+
+  const [search,setSearch] = useState("");
+
+  const [filter,setFilter] = useState("All");
+
 
 
   const assets = [
@@ -9,7 +18,10 @@ function AssetTable({setSelectedAsset}){
       category:"Manufacturing",
       location:"Plant A",
       status:"Operational",
-      maintenance:"July 10, 2026"
+      maintenance:"July 10, 2026",
+      health:92,
+      risk:"Low",
+      recommendation:"Continue operation"
     },
 
 
@@ -19,7 +31,10 @@ function AssetTable({setSelectedAsset}){
       category:"Production",
       location:"Plant B",
       status:"Maintenance",
-      maintenance:"July 18, 2026"
+      maintenance:"July 18, 2026",
+      health:65,
+      risk:"Medium",
+      recommendation:"Schedule inspection"
     },
 
 
@@ -29,7 +44,10 @@ function AssetTable({setSelectedAsset}){
       category:"Automation",
       location:"Assembly Line",
       status:"Operational",
-      maintenance:"June 25, 2026"
+      maintenance:"June 25, 2026",
+      health:96,
+      risk:"Low",
+      recommendation:"Operating normally"
     },
 
 
@@ -39,10 +57,38 @@ function AssetTable({setSelectedAsset}){
       category:"Facility",
       location:"Building 2",
       status:"Inspection",
-      maintenance:"July 22, 2026"
+      maintenance:"July 22, 2026",
+      health:74,
+      risk:"Medium",
+      recommendation:"Check cooling efficiency"
     }
 
   ];
+
+
+
+  const filteredAssets = assets.filter((asset)=>{
+
+
+    const matchesSearch =
+
+      asset.name
+      .toLowerCase()
+      .includes(search.toLowerCase());
+
+
+
+    const matchesFilter =
+
+      filter === "All" ||
+      asset.status === filter;
+
+
+
+    return matchesSearch && matchesFilter;
+
+
+  });
 
 
 
@@ -57,6 +103,56 @@ function AssetTable({setSelectedAsset}){
 
 
 
+      <div className="asset-controls">
+
+
+        <input
+
+          type="text"
+
+          placeholder="Search assets..."
+
+          value={search}
+
+          onChange={(e)=>setSearch(e.target.value)}
+
+        />
+
+
+
+        <select
+
+          value={filter}
+
+          onChange={(e)=>setFilter(e.target.value)}
+
+        >
+
+          <option>
+            All
+          </option>
+
+          <option>
+            Operational
+          </option>
+
+          <option>
+            Maintenance
+          </option>
+
+          <option>
+            Inspection
+          </option>
+
+
+        </select>
+
+
+      </div>
+
+
+
+
       <table>
 
 
@@ -65,11 +161,16 @@ function AssetTable({setSelectedAsset}){
           <tr>
 
             <th>ID</th>
+
             <th>Asset</th>
+
             <th>Category</th>
+
             <th>Location</th>
+
             <th>Status</th>
-            <th>Maintenance</th>
+
+            <th>AI Health</th>
 
           </tr>
 
@@ -77,40 +178,70 @@ function AssetTable({setSelectedAsset}){
 
 
 
+
         <tbody>
 
 
         {
-          assets.map((asset,index)=>(
+
+          filteredAssets.map((asset,index)=>(
+
 
             <tr
+
               key={index}
+
               onClick={()=>setSelectedAsset(asset)}
+
               className="asset-row"
+
             >
 
-              <td>{asset.id}</td>
 
-              <td>{asset.name}</td>
+              <td>
+                {asset.id}
+              </td>
 
-              <td>{asset.category}</td>
 
-              <td>{asset.location}</td>
+              <td>
+                {asset.name}
+              </td>
+
+
+              <td>
+                {asset.category}
+              </td>
+
+
+              <td>
+                {asset.location}
+              </td>
+
 
               <td>
 
                 <span className="status">
+
                   {asset.status}
+
                 </span>
 
               </td>
 
-              <td>{asset.maintenance}</td>
+
+              <td>
+
+                {asset.health}%
+
+
+              </td>
 
 
             </tr>
 
+
           ))
+
         }
 
 

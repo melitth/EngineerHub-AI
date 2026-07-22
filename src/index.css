@@ -540,4 +540,582 @@ td{
 
   color:#4b5563;
 
+}/* ASSET SEARCH CONTROLS */
+
+.asset-controls{
+
+  display:flex;
+
+  gap:15px;
+
+  margin-bottom:25px;
+
+}
+
+
+.asset-controls input{
+
+  flex:1;
+
+  padding:12px 15px;
+
+  border:1px solid #d1d5db;
+
+  border-radius:10px;
+
+  font-size:15px;
+
+}
+
+
+
+.asset-controls select{
+
+  padding:12px 15px;
+
+  border:1px solid #d1d5db;
+
+  border-radius:10px;
+
+  background:white;
+
+  font-size:15px;
+
+}
+
+
+
+.asset-controls input:focus,
+.asset-controls select:focus{
+
+  outline:none;
+
+  border-color:#2563eb;
+
+}/* AI HEALTH SCORE */
+
+
+.health-bar{
+
+  width:100%;
+
+  height:25px;
+
+  background:#e5e7eb;
+
+  border-radius:20px;
+
+  overflow:hidden;
+
+  margin:15px 0;
+
+}
+
+
+
+.health-progress{
+
+  height:100%;
+
+  background:#2563eb;
+
+  color:white;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  font-size:13px;
+
+  font-weight:bold;
+
+}
+
+
+
+.risk-text{
+
+  margin-top:15px;
+
+}
+
+
+
+.risk-low{
+
+  margin-left:10px;
+
+  background:#dcfce7;
+
+  color:#166534;
+
+  padding:5px 12px;
+
+  border-radius:20px;
+
+}
+
+
+
+.risk-medium{
+
+  margin-left:10px;
+
+  background:#fef3c7;
+
+  color:#92400e;
+
+  padding:5px 12px;
+
+  border-radius:20px;
+
+}/* AI ASSISTANT HOVER EFFECT */
+
+.ai-section{
+
+  transition:0.3s ease;
+
+}
+
+
+.ai-section:hover{
+
+  transform:translateY(-5px);
+
+  box-shadow:0 12px 30px rgba(0,0,0,0.15);
+
+}
+
+
+
+.recommendation{
+
+  transition:0.3s ease;
+
+  cursor:pointer;
+
+}
+
+
+.recommendation:hover{
+
+  transform:translateX(8px);
+
+  background:#eff6ff;
+
+}/* ASSET TABLE INTERACTION */
+
+
+.asset-row{
+
+  cursor:pointer;
+
+  transition:0.2s ease;
+
+}
+
+
+
+.asset-row:hover{
+
+  background:#eff6ff;
+
+  transform:scale(1.01);
+
+}
+
+
+
+/* ASSET SECTION HOVER */
+
+.asset-section{
+
+  transition:0.3s ease;
+
+}
+
+
+
+.asset-section:hover{
+
+  box-shadow:0 12px 30px rgba(0,0,0,0.12);
+
+}
+
+
+
+/* SEARCH BOX EFFECT */
+
+.asset-controls input,
+.asset-controls select{
+
+  transition:0.2s ease;
+
+}
+
+
+
+.asset-controls input:hover,
+.asset-controls select:hover{
+
+  border-color:#2563eb;
+
+}/* DASHBOARD CARD EFFECTS */
+
+
+.cards .card{
+
+  cursor:pointer;
+
+  transition:all 0.3s ease;
+
+}
+
+
+
+.cards .card:hover{
+
+  transform:translateY(-8px);
+
+  box-shadow:0 15px 35px rgba(0,0,0,0.15);
+
+}
+
+
+
+/* KPI NUMBER ANIMATION */
+
+
+.cards .card h2{
+
+  transition:0.3s ease;
+
+}
+
+
+
+.cards .card:hover h2{
+
+  transform:scale(1.1);
+
+  color:#2563eb;
+
+}
+
+
+
+/* DASHBOARD SECTION */
+
+.dashboard{
+
+  animation:fadeIn 0.4s ease;
+
+}
+
+
+
+@keyframes fadeIn{
+
+
+  from{
+
+    opacity:0;
+
+    transform:translateY(10px);
+
+  }
+
+
+  to{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+  }
+
+
+}/* MACHINE DETAIL CARD HOVER */
+
+.detail-card{
+
+  cursor:pointer;
+
+  transition:all 0.3s ease;
+
+}
+
+
+
+.detail-card:hover{
+
+  transform:translateY(-6px);
+
+  box-shadow:0 12px 30px rgba(0,0,0,0.15);
+
+}/* MACHINE DETAIL BLUE HOVER */
+
+.detail-card{
+
+  cursor:pointer;
+
+  transition:all 0.3s ease;
+
+}
+
+
+
+.detail-card:hover{
+
+  transform:translateY(-6px);
+
+  box-shadow:0 12px 30px rgba(37,99,235,0.25);
+
+  border-left:5px solid #2563eb;
+
+}/* AI CHAT */
+
+.ai-chat{
+
+  margin-top:20px;
+
+  max-height:300px;
+
+  overflow-y:auto;
+
+}
+
+
+.ai-message,
+.user-message{
+
+  padding:12px;
+
+  border-radius:12px;
+
+  margin-bottom:12px;
+
+}
+
+
+.ai-message{
+
+  background:#eff6ff;
+
+}
+
+
+
+.user-message{
+
+  background:#f3f4f6;
+
+}
+
+
+
+.ai-input{
+
+  display:flex;
+
+  gap:10px;
+
+  margin-top:20px;
+
+}
+
+
+
+.ai-input input{
+
+  flex:1;
+
+  padding:12px;
+
+  border-radius:10px;
+
+  border:1px solid #d1d5db;
+
+}
+
+
+
+.ai-input button{
+
+  background:#2563eb;
+
+  color:white;
+
+  border:none;
+
+  padding:12px 20px;
+
+  border-radius:10px;
+
+  cursor:pointer;
+
+}/* SETTINGS PAGE EFFECTS */
+
+
+.settings-card{
+
+  background:white;
+
+  padding:25px;
+
+  border-radius:15px;
+
+  box-shadow:0 5px 20px rgba(0,0,0,0.08);
+
+  transition:all 0.3s ease;
+
+  cursor:pointer;
+
+}
+
+
+
+.settings-card:hover{
+
+  transform:translateY(-6px);
+
+  box-shadow:0 12px 30px rgba(37,99,235,0.25);
+
+  border-left:5px solid #2563eb;
+
+}
+
+
+
+/* SETTINGS BUTTONS */
+
+
+.settings-card button{
+
+  transition:0.3s ease;
+
+  cursor:pointer;
+
+}
+
+
+
+.settings-card button:hover{
+
+  transform:scale(1.05);
+
+  background:#1d4ed8;
+
+}
+
+
+
+/* SETTINGS INPUTS */
+
+
+.settings-card input,
+.settings-card select{
+
+  transition:0.2s ease;
+
+}
+
+
+
+.settings-card input:hover,
+.settings-card select:hover{
+
+  border-color:#2563eb;
+
+}/* LANDING PAGE HOVER EFFECTS */
+
+
+.landing-content{
+
+  animation:fadeIn 0.6s ease;
+
+}
+
+
+
+.landing h1{
+
+  transition:0.3s ease;
+
+}
+
+
+
+.landing h1:hover{
+
+  transform:scale(1.05);
+
+  color:#60a5fa;
+
+}
+
+
+
+/* START BUTTON */
+
+
+.landing button{
+
+  transition:all 0.3s ease;
+
+}
+
+
+
+.landing button:hover{
+
+  transform:translateY(-5px) scale(1.05);
+
+  box-shadow:0 10px 25px rgba(37,99,235,0.4);
+
+  background:#1d4ed8;
+
+} /* SIDEBAR ANIMATION */
+
+
+.menu-item{
+
+  transition:all 0.25s ease;
+
+  position:relative;
+
+  overflow:hidden;
+
+}
+
+
+
+.menu-item:hover{
+
+  transform:translateX(8px);
+
+  background:#1f2937;
+
+  color:white;
+
+}
+
+
+
+/* ACTIVE MENU EFFECT */
+
+.menu-item.active{
+
+  box-shadow:0 8px 20px rgba(37,99,235,0.35);
+
+}
+
+
+
+.menu-item.active:hover{
+
+  transform:translateX(8px);
+
 }

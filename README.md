@@ -1,16 +1,67 @@
-# React + Vite
+# 🤖 EngineerHub AI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An AI-powered engineering asset management dashboard designed for predictive maintenance, equipment monitoring, and intelligent engineering recommendations.
 
-Currently, two official plugins are available:
+## 🚀 Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+EngineerHub AI is a full-stack style dashboard prototype that combines mechanical engineering concepts with modern web development.
 
-## React Compiler
+The platform helps engineers monitor industrial assets, analyze equipment health, and receive AI-driven maintenance recommendations.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## ✨ Features
 
-## Expanding the ESLint configuration
+### 📊 Engineering Dashboard
+- Total asset monitoring
+- Operational status tracking
+- AI health score overview
+- Engineering performance indicators
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### 🏭 Asset Management
+- Industrial equipment database
+- Asset search and filtering
+- Equipment details
+- Maintenance history tracking
+
+### 🤖 AI Predictive Maintenance
+- Equipment health scoring
+- Risk assessment
+- Maintenance recommendations
+- AI engineering assistant chat
+
+### 📈 Analytics
+- Engineering performance visualization
+- Asset monitoring trends
+- Maintenance insights
+
+### ⚙ Settings
+- User configuration
+- System preferences
+
+## 🛠 Technologies Used
+
+Frontend:
+- React.js
+- Vite
+- JavaScript
+- CSS
+
+Development Tools:
+- Git
+- GitHub
+- Visual Studio Code
+
+## 🏗 Engineering Concepts
+
+The project applies concepts from:
+
+- Predictive maintenance
+- Reliability engineering
+- Industrial asset management
+- Manufacturing systems
+- Equipment monitoring
+
+## 📸 Screenshots
+
+(Add screenshots here)
+
+## 📂 Project Structure

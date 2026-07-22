@@ -114,23 +114,70 @@ function AssetDetails({asset}){
 
 
           <h3>
-            🤖 AI Risk Assessment
+            🤖 AI Predictive Analysis
           </h3>
 
 
+
           <p>
-            Failure Probability: 12%
+            Health Score
           </p>
 
 
-          <p>
-            Efficiency Score: 92%
+
+          <div className="health-bar">
+
+
+            <div
+
+              className="health-progress"
+
+              style={{
+                width:`${asset.health}%`
+              }}
+
+            >
+
+              {asset.health}%
+
+            </div>
+
+
+          </div>
+
+
+
+          <p className="risk-text">
+
+            Risk Level:
+
+            <span className={
+              asset.risk === "Low"
+              ? "risk-low"
+              : "risk-medium"
+            }>
+
+              {asset.risk}
+
+            </span>
+
           </p>
 
 
+
           <p>
-            Recommendation: Continue operation
+
+            Recommendation:
+
           </p>
+
+
+          <strong>
+
+            {asset.recommendation}
+
+          </strong>
+
 
 
         </div>
