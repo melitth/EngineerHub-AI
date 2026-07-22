@@ -1,4 +1,5 @@
-function AssetTable(){
+function AssetTable({setSelectedAsset}){
+
 
   const assets = [
 
@@ -11,6 +12,7 @@ function AssetTable(){
       maintenance:"July 10, 2026"
     },
 
+
     {
       id:"ENG-002",
       name:"Hydraulic Press",
@@ -20,6 +22,7 @@ function AssetTable(){
       maintenance:"July 18, 2026"
     },
 
+
     {
       id:"ENG-003",
       name:"Robotic Arm",
@@ -28,6 +31,7 @@ function AssetTable(){
       status:"Operational",
       maintenance:"June 25, 2026"
     },
+
 
     {
       id:"ENG-004",
@@ -41,6 +45,7 @@ function AssetTable(){
   ];
 
 
+
   return (
 
     <div className="asset-section">
@@ -51,6 +56,7 @@ function AssetTable(){
       </h2>
 
 
+
       <table>
 
 
@@ -59,20 +65,16 @@ function AssetTable(){
           <tr>
 
             <th>ID</th>
-
             <th>Asset</th>
-
             <th>Category</th>
-
             <th>Location</th>
-
             <th>Status</th>
-
             <th>Maintenance</th>
 
           </tr>
 
         </thead>
+
 
 
         <tbody>
@@ -81,7 +83,11 @@ function AssetTable(){
         {
           assets.map((asset,index)=>(
 
-            <tr key={index}>
+            <tr
+              key={index}
+              onClick={()=>setSelectedAsset(asset)}
+              className="asset-row"
+            >
 
               <td>{asset.id}</td>
 
@@ -94,9 +100,7 @@ function AssetTable(){
               <td>
 
                 <span className="status">
-
                   {asset.status}
-
                 </span>
 
               </td>

@@ -1,14 +1,29 @@
-function Sidebar(){
+function Sidebar({setPage,page}){
+
+
+  const menu = [
+
+    "Dashboard",
+    "Assets",
+    "Analytics",
+    "AI Assistant",
+    "Settings"
+
+  ];
+
+
 
   return (
 
     <aside className="sidebar">
+
 
       <div className="logo">
 
         <h2>
           ⚙ EngineerHub AI
         </h2>
+
 
         <p>
           Engineering Intelligence
@@ -17,32 +32,58 @@ function Sidebar(){
       </div>
 
 
+
       <nav>
 
 
-        <div className="menu-item active">
-          📊 Dashboard
-        </div>
+      {
+        menu.map((item,index)=>(
 
 
-        <div className="menu-item">
-          🏭 Assets
-        </div>
+          <div
+
+            key={index}
+
+            className={
+              page === item 
+              ? "menu-item active"
+              : "menu-item"
+            }
 
 
-        <div className="menu-item">
-          📈 Analytics
-        </div>
+            onClick={()=>setPage(item)}
+
+          >
+
+            {
+              item === "Dashboard" && "📊 "
+            }
+
+            {
+              item === "Assets" && "🏭 "
+            }
+
+            {
+              item === "Analytics" && "📈 "
+            }
+
+            {
+              item === "AI Assistant" && "🤖 "
+            }
+
+            {
+              item === "Settings" && "⚙ "
+            }
 
 
-        <div className="menu-item">
-          🤖 AI Assistant
-        </div>
+            {item}
 
 
-        <div className="menu-item">
-          ⚙ Settings
-        </div>
+          </div>
+
+
+        ))
+      }
 
 
       </nav>

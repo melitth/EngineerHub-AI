@@ -1,9 +1,17 @@
+import {useState} from "react";
+
 import AssetTable from "./AssetTable";
 import AIAssistant from "./AIAssistant";
 import AnalyticsChart from "./AnalyticsChart";
+import AssetDetails from "./AssetDetails";
 
 
 function Dashboard(){
+
+
+  const [selectedAsset,setSelectedAsset] = useState(null);
+
+
 
   const cards = [
 
@@ -34,6 +42,7 @@ function Dashboard(){
   ];
 
 
+
   return (
 
     <div className="dashboard">
@@ -53,40 +62,43 @@ function Dashboard(){
       <div className="cards">
 
 
-        {
-          cards.map((card,index)=>(
+      {
+        cards.map((card,index)=>(
 
-            <div 
-              className="card"
-              key={index}
-            >
+          <div className="card" key={index}>
 
-              <h3>
-                {card.title}
-              </h3>
+            <h3>{card.title}</h3>
 
+            <h2>{card.value}</h2>
 
-              <h2>
-                {card.value}
-              </h2>
+            <p>{card.description}</p>
 
+          </div>
 
-              <p>
-                {card.description}
-              </p>
-
-
-            </div>
-
-          ))
-        }
+        ))
+      }
 
 
       </div>
 
 
 
-      <AssetTable />
+      <AssetTable 
+        setSelectedAsset={setSelectedAsset}
+      />
+
+
+
+      {
+        selectedAsset && (
+
+          <AssetDetails 
+            asset={selectedAsset}
+          />
+
+        )
+      }
+
 
 
       <AnalyticsChart />
