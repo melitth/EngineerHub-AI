@@ -1,35 +1,34 @@
 import Sidebar from "./components/Sidebar";
 import Navbar from "./components/Navbar";
+import Dashboard from "./components/Dashboard";
 
 import "./index.css";
 
 
-function App() {
+function App(){
 
   return (
+
     <div className="app">
 
+
       <Sidebar />
+
 
       <main className="main">
 
         <Navbar />
 
-        <div className="dashboard">
-
-          <h1>EngineerHub AI</h1>
-
-          <p>
-            Engineering intelligence dashboard
-          </p>
-
-        </div>
+        <Dashboard />
 
       </main>
 
+
     </div>
+
   );
 
 }
+
 
 export default App;

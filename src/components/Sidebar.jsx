@@ -4,20 +4,46 @@ function Sidebar(){
 
     <aside className="sidebar">
 
-      <h2>
-        EngineerHub AI
-      </h2>
+      <div className="logo">
+
+        <h2>
+          ⚙ EngineerHub AI
+        </h2>
+
+        <p>
+          Engineering Intelligence
+        </p>
+
+      </div>
 
 
       <nav>
 
-        <p>Dashboard</p>
 
-        <p>Assets</p>
+        <div className="menu-item active">
+          📊 Dashboard
+        </div>
 
-        <p>Analytics</p>
 
-        <p>AI Assistant</p>
+        <div className="menu-item">
+          🏭 Assets
+        </div>
+
+
+        <div className="menu-item">
+          📈 Analytics
+        </div>
+
+
+        <div className="menu-item">
+          🤖 AI Assistant
+        </div>
+
+
+        <div className="menu-item">
+          ⚙ Settings
+        </div>
+
 
       </nav>
 
