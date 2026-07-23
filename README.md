@@ -1,69 +1,171 @@
 # 🤖 EngineerHub AI
 
-An AI-powered engineering asset management dashboard designed for predictive maintenance, equipment monitoring, and intelligent engineering recommendations.
+An AI-powered engineering asset management dashboard designed for predictive maintenance, industrial asset monitoring, and intelligent engineering recommendations.
 
-## 🚀 Overview
+## 🌐 Live Demo
 
-EngineerHub AI is a full-stack style dashboard prototype that combines mechanical engineering concepts with modern web development.
+**Live Application:** https://engineer-hub-ai.vercel.app/
 
-The platform helps engineers monitor industrial assets, analyze equipment health, and receive AI-driven maintenance recommendations.
+---
+
+## 📋 Overview
+
+EngineerHub AI is a modern engineering dashboard that combines mechanical engineering concepts with AI-powered insights. The application allows users to monitor industrial equipment, analyze asset health, track maintenance activities, and receive predictive maintenance recommendations through an interactive AI assistant.
+
+This project was built as part of my software development portfolio to demonstrate both engineering knowledge and front-end development skills.
+
+---
 
 ## ✨ Features
 
 ### 📊 Engineering Dashboard
-- Total asset monitoring
-- Operational status tracking
-- AI health score overview
-- Engineering performance indicators
+- Real-time engineering dashboard
+- Asset health overview
+- Operational status monitoring
+- AI health score indicators
+- Interactive KPI cards
 
 ### 🏭 Asset Management
-- Industrial equipment database
-- Asset search and filtering
-- Equipment details
-- Maintenance history tracking
+- Industrial equipment inventory
+- Search and filter assets
+- Machine detail pages
+- Maintenance history
+- Equipment specifications
 
-### 🤖 AI Predictive Maintenance
-- Equipment health scoring
-- Risk assessment
-- Maintenance recommendations
-- AI engineering assistant chat
+### 🤖 AI Assistant
+- Interactive engineering chat
+- Predictive maintenance suggestions
+- Equipment health analysis
+- Engineering recommendations
+- Asset-specific responses
 
 ### 📈 Analytics
-- Engineering performance visualization
-- Asset monitoring trends
-- Maintenance insights
+- Engineering performance metrics
+- Asset monitoring dashboard
+- Operational insights
+- Maintenance trends
 
-### ⚙ Settings
-- User configuration
-- System preferences
+### ⚙️ Settings
+- User preferences
+- System configuration
+- Dashboard customization
+
+---
 
 ## 🛠 Technologies Used
 
-Frontend:
-- React.js
+### Frontend
+- React
 - Vite
-- JavaScript
-- CSS
+- JavaScript (ES6+)
+- CSS3
 
-Development Tools:
+### Development Tools
+- Visual Studio Code
 - Git
 - GitHub
-- Visual Studio Code
+- Vercel
 
-## 🏗 Engineering Concepts
+---
 
-The project applies concepts from:
+## 🏗 Engineering Concepts Demonstrated
 
-- Predictive maintenance
-- Reliability engineering
-- Industrial asset management
-- Manufacturing systems
-- Equipment monitoring
-## 🌐 Live Demo
+- Predictive Maintenance
+- Reliability Engineering
+- Industrial Asset Management
+- Equipment Health Monitoring
+- Manufacturing Systems
+- Engineering Analytics
+- AI Decision Support
 
-https://engineer-hub-ai.vercel.app/
+---
+
 ## 📸 Screenshots
 
-(Add screenshots here)
+> Screenshots will be added here.
 
-## 📂 Project Structure
+---
+
+## 📁 Project Structure
+
+```text
+EngineerHub-AI
+│
+├── public
+│
+├── src
+│   ├── components
+│   │   ├── Dashboard.jsx
+│   │   ├── AssetTable.jsx
+│   │   ├── AssetDetails.jsx
+│   │   ├── AnalyticsChart.jsx
+│   │   ├── AIAssistant.jsx
+│   │   ├── Sidebar.jsx
+│   │   ├── Navbar.jsx
+│   │   ├── LandingPage.jsx
+│   │   └── Settings.jsx
+│   │
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── index.css
+│
+├── package.json
+├── vite.config.js
+└── README.md
+```
+
+---
+
+## 🚀 Getting Started
+
+Clone the repository:
+
+```bash
+git clone https://github.com/melitth/EngineerHub-AI.git
+```
+
+Navigate into the project:
+
+```bash
+cd EngineerHub-AI
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run the development server:
+
+```bash
+npm run dev
+```
+
+---
+
+## 🎯 Future Improvements
+
+- Connect to a real AI API
+- Integrate IoT sensor data
+- Add user authentication
+- Add cloud database integration
+- Export engineering reports (PDF)
+- Maintenance scheduling calendar
+- Dark mode
+- Mobile responsive optimization
+
+---
+
+## 👩‍💻 Author
+
+**Melat Tsegaye**
+
+Mechanical Engineer | Software Developer | AI Enthusiast
+
+- GitHub: https://github.com/melitth
+- Live Demo: https://engineer-hub-ai.vercel.app/
+
+---
+
+⭐ If you enjoyed this project, feel free to star the repository.
