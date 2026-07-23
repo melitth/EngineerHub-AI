@@ -1,111 +1,44 @@
-import {useState} from "react";
+import { BrowserRouter, Routes, Route, useNavigate } from "react-router-dom";
+
 
 import Sidebar from "./components/Sidebar";
 import Navbar from "./components/Navbar";
 
-import Dashboard from "./components/Dashboard";
-import AssetTable from "./components/AssetTable";
-import AnalyticsChart from "./components/AnalyticsChart";
-import AIAssistant from "./components/AIAssistant";
 import LandingPage from "./components/LandingPage";
-import Settings from "./components/Settings";
-
-import "./index.css";
+import Dashboard from "./components/Dashboard";
 
 
-function App(){
+import Login from "./pages/Login";
+import Signup from "./pages/Signup";
+
+import Assets from "./pages/Assets";
+import AIPage from "./pages/AIPage";
+import Analytics from "./pages/Analytics";
+import Settings from "./pages/Settings";
 
 
-  const [page,setPage] = useState("Dashboard");
 
-  const [started,setStarted] = useState(false);
-
-
-
-  if(!started){
-
-    return (
-
-      <LandingPage 
-        enterApp={()=>setStarted(true)}
-      />
-
-    );
-
-  }
-
+function Layout({children}){
 
 
   return (
 
-    <div className="app">
+    <div className="app-layout">
 
 
-      <Sidebar
-        setPage={setPage}
-        page={page}
-      />
+      <Sidebar />
 
 
-
-      <main className="main">
+      <div className="main-content">
 
 
         <Navbar />
 
 
-
-        {
-          page === "Dashboard" && <Dashboard />
-        }
+        {children}
 
 
-        {
-          page === "Assets" &&
-
-          <div className="dashboard">
-
-            <AssetTable />
-
-          </div>
-
-        }
-
-
-
-        {
-          page === "Analytics" &&
-
-          <div className="dashboard">
-
-            <AnalyticsChart />
-
-          </div>
-
-        }
-
-
-
-        {
-          page === "AI Assistant" &&
-
-          <div className="dashboard">
-
-            <AIAssistant />
-
-          </div>
-
-        }
-
-
-
-        {
-          page === "Settings" && <Settings />
-        }
-
-
-
-      </main>
+      </div>
 
 
     </div>
@@ -113,6 +46,204 @@ function App(){
   );
 
 }
+
+
+
+
+function LandingWrapper(){
+
+
+  const navigate = useNavigate();
+
+
+  return (
+
+    <LandingPage
+
+      enterApp={() => navigate("/dashboard")}
+
+    />
+
+  );
+
+}
+
+
+
+
+function App(){
+
+
+  return (
+
+    <BrowserRouter>
+
+
+      <Routes>
+
+
+
+        {/* MAIN LANDING PAGE */}
+
+        <Route
+
+          path="/"
+
+          element={<LandingWrapper />}
+
+        />
+
+
+
+        {/* LOGIN */}
+
+        <Route
+
+          path="/login"
+
+          element={<Login />}
+
+        />
+
+
+
+        {/* SIGNUP */}
+
+        <Route
+
+          path="/signup"
+
+          element={<Signup />}
+
+        />
+
+
+
+        {/* DASHBOARD */}
+
+        <Route
+
+          path="/dashboard"
+
+          element={
+
+            <Layout>
+
+              <Dashboard />
+
+            </Layout>
+
+          }
+
+        />
+
+
+
+        {/* ASSETS */}
+
+        <Route
+
+          path="/assets"
+
+          element={
+
+            <Layout>
+
+              <Assets />
+
+            </Layout>
+
+          }
+
+        />
+
+
+
+        {/* AI PAGE */}
+
+        <Route
+
+          path="/ai"
+
+          element={
+
+            <Layout>
+
+              <AIPage />
+
+            </Layout>
+
+          }
+
+        />
+
+
+
+        {/* ANALYTICS */}
+
+        <Route
+
+          path="/analytics"
+
+          element={
+
+            <Layout>
+
+              <Analytics />
+
+            </Layout>
+
+          }
+
+        />
+
+
+
+        {/* SETTINGS */}
+
+        <Route
+
+          path="/settings"
+
+          element={
+
+            <Layout>
+
+              <Settings />
+
+            </Layout>
+
+          }
+
+        />
+
+
+
+        {/* UNKNOWN PAGE */}
+
+        <Route
+
+          path="*"
+
+          element={
+
+            <LandingWrapper />
+
+          }
+
+        />
+
+
+
+      </Routes>
+
+
+    </BrowserRouter>
+
+  );
+
+}
+
 
 
 export default App;

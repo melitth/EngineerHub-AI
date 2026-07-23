@@ -1,16 +1,9 @@
-function Sidebar({setPage,page}){
+import { useNavigate } from "react-router-dom";
 
 
-  const menu = [
+function Sidebar(){
 
-    "Dashboard",
-    "Assets",
-    "Analytics",
-    "AI Assistant",
-    "Settings"
-
-  ];
-
+  const navigate = useNavigate();
 
 
   return (
@@ -18,75 +11,34 @@ function Sidebar({setPage,page}){
     <aside className="sidebar">
 
 
-      <div className="logo">
-
-        <h2>
-          ⚙ EngineerHub AI
-        </h2>
+      <h2>
+        ⚙ EngineerHub
+      </h2>
 
 
-        <p>
-          Engineering Intelligence
-        </p>
-
-      </div>
+      <button onClick={() => navigate("/dashboard")}>
+        📊 Dashboard
+      </button>
 
 
-
-      <nav>
-
-
-      {
-        menu.map((item,index)=>(
+      <button onClick={() => navigate("/assets")}>
+        🏭 Assets
+      </button>
 
 
-          <div
-
-            key={index}
-
-            className={
-              page === item 
-              ? "menu-item active"
-              : "menu-item"
-            }
+      <button onClick={() => navigate("/ai")}>
+        🤖 AI Assistant
+      </button>
 
 
-            onClick={()=>setPage(item)}
-
-          >
-
-            {
-              item === "Dashboard" && "📊 "
-            }
-
-            {
-              item === "Assets" && "🏭 "
-            }
-
-            {
-              item === "Analytics" && "📈 "
-            }
-
-            {
-              item === "AI Assistant" && "🤖 "
-            }
-
-            {
-              item === "Settings" && "⚙ "
-            }
+      <button onClick={() => navigate("/analytics")}>
+        📈 Analytics
+      </button>
 
 
-            {item}
-
-
-          </div>
-
-
-        ))
-      }
-
-
-      </nav>
+      <button onClick={() => navigate("/settings")}>
+        ⚙ Settings
+      </button>
 
 
     </aside>

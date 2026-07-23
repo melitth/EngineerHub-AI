@@ -3,105 +3,92 @@ import { useState } from "react";
 
 function AIAssistant(){
 
-
-  const [message,setMessage] = useState("");
-
-  const [chat,setChat] = useState([
+  const [messages,setMessages] = useState([
 
     {
-      sender:"AI",
-      text:"Hello! I am EngineerHub AI. Ask me about your machines, maintenance, or asset risks."
+      sender:"ai",
+      text:"Hello! I am EngineerHub AI. Ask me about asset health, maintenance, or optimization."
     }
 
   ]);
 
+  const [input,setInput] = useState("");
 
 
 
-  const recommendations = [
+  const generateResponse = (question)=>{
 
-    "CNC Milling Machine may require preventive maintenance within 14 days.",
+    const text = question.toLowerCase();
 
-    "Hydraulic Press efficiency dropped by 8% this month.",
 
-    "Robotic Arm operating temperature is within normal range.",
+    if(text.includes("risk") || text.includes("failure")){
 
-    "Energy consumption optimization opportunity detected."
+      return "⚠ Hydraulic Press #04 has the highest predicted risk. Failure probability is 18%. Recommended action: schedule preventive inspection within 14 days.";
 
-  ];
+    }
 
+
+    if(text.includes("energy") || text.includes("saving")){
+
+      return "⚡ AI detected energy optimization opportunities. Recommended actions: reduce CNC idle time, optimize HVAC schedules, and monitor high-consumption equipment. Estimated improvement: 18%.";
+
+    }
+
+
+    if(text.includes("maintenance")){
+
+      return "🔧 Current analysis shows 7 assets require attention. Priority equipment: Hydraulic Press #04 and CNC Milling Unit #12.";
+
+    }
+
+
+    return "🤖 I analyzed the engineering data. Current equipment health is stable. Try asking about risk, maintenance, or energy optimization.";
+
+  };
 
 
 
   function sendMessage(){
 
 
-    if(message.trim()==="") return;
+    if(!input.trim()) return;
 
 
 
     const userMessage = {
 
-      sender:"User",
+      sender:"user",
 
-      text:message
+      text:input
 
     };
 
 
 
-    let aiResponse = 
-      "I analyzed the request. Recommended action: inspect equipment data and review maintenance history.";
+    const aiMessage = {
+
+      sender:"ai",
+
+      text:generateResponse(input)
+
+    };
 
 
 
-    if(message.toLowerCase().includes("cnc")){
+    setMessages([
 
-      aiResponse =
-      "CNC Milling Machine analysis: Health Score 92%. Risk Level: Low. Continue operation and perform routine lubrication checks.";
-
-    }
-
-
-    else if(message.toLowerCase().includes("hydraulic")){
-
-
-      aiResponse =
-      "Hydraulic Press analysis: Health Score 65%. Risk Level: Medium. Schedule pressure inspection.";
-
-    }
-
-
-    else if(message.toLowerCase().includes("robot")){
-
-
-      aiResponse =
-      "Robotic Arm analysis: Health Score 96%. Risk Level: Low. System operating normally.";
-
-    }
-
-
-
-    setChat([
-
-      ...chat,
+      ...messages,
 
       userMessage,
-
-      {
-        sender:"AI",
-        text:aiResponse
-      }
+      aiMessage
 
     ]);
 
 
 
-    setMessage("");
+    setInput("");
 
   }
-
-
 
 
 
@@ -119,7 +106,7 @@ function AIAssistant(){
 
 
         <p>
-          Intelligent engineering recommendations and predictive maintenance analysis
+          Intelligent engineering recommendations
         </p>
 
 
@@ -127,38 +114,33 @@ function AIAssistant(){
 
 
 
-
-
-      <div className="ai-chat">
+      <div className="chat-box">
 
 
         {
-          chat.map((item,index)=>(
+          messages.map((message,index)=>(
 
 
-            <div 
+            <div
+
               key={index}
+
               className={
-                item.sender==="AI"
+                message.sender === "ai"
                 ? "ai-message"
                 : "user-message"
               }
+
             >
 
-              <b>
-                {item.sender}:
-              </b>
-
-
-              <p>
-                {item.text}
-              </p>
+              {message.text}
 
 
             </div>
 
 
           ))
+
         }
 
 
@@ -166,33 +148,28 @@ function AIAssistant(){
 
 
 
-
-
-      <div className="ai-input">
+      <div className="chat-input">
 
 
         <input
 
-          type="text"
+          value={input}
 
-          placeholder="Ask about an asset..."
-
-          value={message}
-
-          onChange={(e)=>setMessage(e.target.value)}
+          onChange={(e)=>
+            setInput(e.target.value)
+          }
 
           onKeyDown={(e)=>{
 
             if(e.key==="Enter"){
-
               sendMessage();
-
             }
 
           }}
 
-        />
+          placeholder="Ask about equipment..."
 
+        />
 
 
         <button onClick={sendMessage}>
@@ -206,47 +183,22 @@ function AIAssistant(){
 
 
 
+      <div className="quick-buttons">
 
 
-      <h3 className="recommendation-title">
-
-        💡 Current Engineering Recommendations
-
-      </h3>
+        <button onClick={()=>setInput("Which machine has highest risk?")}>
+          Highest Risk
+        </button>
 
 
+        <button onClick={()=>setInput("Show maintenance alerts")}>
+          Maintenance
+        </button>
 
 
-      <div className="recommendations">
-
-
-        {
-          recommendations.map((item,index)=>(
-
-
-            <div
-
-              className="recommendation"
-
-              key={index}
-
-            >
-
-              <span>
-                AI
-              </span>
-
-
-              <p>
-                {item}
-              </p>
-
-
-            </div>
-
-
-          ))
-        }
+        <button onClick={()=>setInput("How can we save energy?")}>
+          Energy Saving
+        </button>
 
 
       </div>
